@@ -1,0 +1,25 @@
+name: DevTrack CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  docker-build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Récupération du code
+        uses: actions/checkout@v4
+
+      - name: Build image backend (FastAPI)
+        run: |
+          docker build -t devtrack-backend ./backend
+
+      - name: Build image frontend (React)
+        run: |
+          docker build -t devtrack-frontend ./frontend
